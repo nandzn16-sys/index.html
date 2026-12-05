@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>NOVA-VERSE V5</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a2e;--panel2:#17233b;--line:#263653;--text:#edf4ff;--muted:#9aacc8;--cyan:#58e1ff;--purple:#9c7bff;--green:#54e0a1;--red:#ff7185}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17234b 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#1a1641 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1250px;margin:auto;padding:18px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#0d1528dd;border:1px solid var(--line);border-radius:18px;position:sticky;top:10px;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.5px}.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#081020;font-weight:1000;font-size:19px;box-shadow:0 0 25px #58e1ff44}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav{display:flex;gap:7px;flex-wrap:wrap}.nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:11px}.nav button.active,.btn.primary{background:linear-gradient(110deg,#247caa,#6552bd);border-color:transparent}.nav button:hover,.btn:hover{filter:brightness(1.15)}
+main{padding:26px 0}.view{display:none}.view.active{display:block}.hero{padding:38px 28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#132644eF,#211c48eF);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:7%;top:-40px;font-size:220px;color:#ffffff0b}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:10px 0}.gradient{background:linear-gradient(90deg,var(--cyan),#c1a5ff);color:transparent;background-clip:text}.hero p{max-width:650px;color:#c0cde2}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.card{background:linear-gradient(150deg,var(--panel),#0d1527);border:1px solid var(--line);border-radius:18px;padding:19px}.card h3{margin:7px 0}.card p,.muted{color:var(--muted)}.card .emoji{font-size:25px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:25px 0 12px}.section-title h2{margin:0;font-size:25px}.pill{font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--cyan)}
+.panel{background:#0e172a;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:15px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-weight:700;color:#c8d8f0}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#080f20;color:var(--text);outline:none}.field input:focus,.field textarea:focus{border-color:var(--cyan)}.field textarea{min-height:110px;resize:vertical}
+.chatlog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#080f20;border:1px solid var(--line);border-radius:13px}.bubble{max-width:88%;padding:10px 13px;border-radius:13px;background:#1a2944;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.me{align-self:flex-end;background:#234d70}.bubble.ai{align-self:flex-start}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#080f20;color:white}
+.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.lesson button{margin-top:8px}.lesson-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:#c5d4e9}.lesson.open .lesson-content{display:block}
+.gamebar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.puzzle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:20px auto}.tile{aspect-ratio:1;border:1px solid #54719b;border-radius:13px;background:linear-gradient(145deg,#2c79a7,#5847a7);color:white;font-size:clamp(20px,5vw,30px);font-weight:900;box-shadow:inset 0 1px #ffffff33}.tile.empty{background:#080f20;border:1px dashed #31435f;box-shadow:none}.tile:disabled{cursor:default}.gameinfo{text-align:center;color:var(--muted)}
+footer{text-align:center;color:#70819f;padding:28px 0 15px;font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{flex:1}}
+@media(max-width:520px){.app{padding:10px}.grid,.lesson-list{grid-template-columns:1fr}.hero{padding:28px 19px}.nav button{font-size:12px;padding:8px 7px}.section-title{align-items:start;flex-direction:column}.chatrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">N</div><div>NOVA-VERSE <small>BY NANZ · VERSION 5</small></div></div>
+  <nav class="nav" aria-label="Navigasi utama">
+    <button class="active" data-view="home">Beranda</button><button data-view="ai">NOVA AI</button><button data-view="learn">Belajar</button><button data-view="game">Game</button><button data-view="about">Tentang</button>
+  </nav>
+</header>
+<main>
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="eyebrow">YOUR DIGITAL UNIVERSE</div>
+    <h1>WELCOME TO<br><span class="gradient">NOVA-VERSE V5</span></h1>
+    <p>Satu tempat untuk menjelajah pengetahuan, mencoba game, dan berinteraksi dengan NOVA AI. Dibuat responsif agar nyaman digunakan di HP maupun komputer.</p>
+    <div class="actions"><button class="btn primary" data-go="ai">Mulai dengan NOVA AI</button><button class="btn" data-go="learn">Jelajahi fitur belajar</button><button class="btn" data-go="game">Main Puzzle Game</button></div>
+  </div>
+  <div class="section-title"><h2>Jelajahi fitur</h2><span class="pill">NOVA-VERSE V5</span></div>
+  <div class="grid">
+    <article class="card"><div class="emoji">🤖</div><h3>NOVA AI</h3><p>Antarmuka chat AI yang siap dihubungkan ke API milikmu.</p><button class="btn" data-go="ai">Buka NOVA AI →</button></article>
+    <article class="card"><div class="emoji">📚</div><h3>Fitur Belajar</h3><p>Materi singkat seputar sains, teknologi, dan astronomi.</p><button class="btn" data-go="learn">Mulai belajar →</button></article>
+    <article class="card"><div class="emoji">🧩</div><h3>Puzzle Game</h3><p>Susun angka dari 1 sampai 15. Main langsung di halaman ini.</p><button class="btn" data-go="game">Main sekarang →</button></article>
+  </div>
+</section>
+
+<section class="view" id="ai">
+  <div class="section-title"><h2>🤖 NOVA AI</h2><span class="pill">API READY</span></div>
+  <p class="muted">Mode demo dapat digunakan tanpa API. Untuk jawaban AI sungguhan, masukkan endpoint backend milikmu pada pengaturan.</p>
+  <div class="panel">
+    <div class="chatlog" id="chatlog" aria-live="polite"><div class="bubble ai">Halo! Aku NOVA AI. 👋<br>Ini mode demo. Hubungkan endpoint API milikmu untuk mengaktifkan AI sungguhan.</div></div>
+    <div class="chatrow"><input id="chatInput" placeholder="Tulis pesan untuk NOVA AI..." autocomplete="off"><button class="btn primary" id="sendChat">Kirim</button></div>
+    <details style="margin-top:18px"><summary style="cursor:pointer;color:var(--cyan)">⚙️ Pengaturan integrasi AI API</summary>
+      <div class="field"><label for="apiEndpoint">URL endpoint backend</label><input id="apiEndpoint" placeholder="https://domainmu.com/api/chat"></div>
+      <div class="field"><label for="apiKey">Token (opsional, hanya jika backend memang memerlukannya)</label><input id="apiKey" type="password" placeholder="Jangan masukkan secret API provider di website publik"></div>
+      <p class="muted">Format request yang digunakan: POST JSON <code>{"message":"..."}</code>. Respons yang dikenali: <code>{"reply":"..."}</code> atau <code>{"choices":[{"message":{"content":"..."}}]}</code>. Simpan secret provider di server/backend, bukan di file HTML.</p>
+      <button class="btn" id="saveConfig">Simpan pengaturan di perangkat ini</button><span id="configStatus" class="muted" style="margin-left:9px"></span>
+    </details>
+  </div>
+</section>
+
+<section class="view" id="learn">
+  <div class="section-title"><h2>📚 Pusat Belajar</h2><span class="pill">BELAJAR GRATIS</span></div>
+  <p class="muted">Pilih materi lalu tekan “Baca materi” untuk membuka penjelasan singkat.</p>
+  <div class="lesson-list">
+    <article class="lesson"><h3>🌌 Mengenal Tata Surya</h3><p class="muted">Astronomi · Dasar</p><button class="btn">Baca materi</button><div class="lesson-content">Tata Surya terdiri dari Matahari dan benda-benda langit yang terikat oleh gravitasinya. Delapan planet mengorbit Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus. Matahari adalah bintang yang menjadi sumber energi utama bagi Bumi.</div></article>
+    <article class="lesson"><h3>🪐 Planet dan Orbit</h3><p class="muted">Astronomi · Dasar</p><button class="btn">Baca materi</button><div class="lesson-content">Orbit adalah lintasan benda langit saat bergerak mengelilingi benda lain karena gravitasi. Planet mengorbit Matahari dalam lintasan elips. Semakin dekat planet ke Matahari, umumnya semakin singkat waktu yang dibutuhkan untuk satu putaran.</div></article>
+    <article class="lesson"><h3>💻 Dasar HTML</h3><p class="muted">Teknologi · Pemula</p><button class="btn">Baca materi</button><div class="lesson-content">HTML adalah bahasa markup untuk menyusun struktur halaman web. Elemen HTML biasanya memiliki tag pembuka dan penutup, misalnya <code>&lt;p&gt;Halo dunia&lt;/p&gt;</code>. CSS mengatur tampilan, sedangkan JavaScript menambahkan interaksi.</div></article>
+    <article class="lesson"><h3>🧠 Cara Kerja AI</h3><p class="muted">Teknologi · Dasar</p><button class="btn">Baca materi</button><div class="lesson-content">Kecerdasan buatan adalah bidang teknologi yang membuat komputer melakukan tugas yang biasanya membutuhkan kemampuan manusia. Model bahasa dilatih dari banyak contoh teks untuk mempelajari pola, lalu menghasilkan respons berdasarkan konteks dan instruksi.</div></article>
+  </div>
+</section>
+
+<section class="view" id="game">
+  <div class="section-title"><h2>🧩 Puzzle Game</h2><span class="pill">15 PUZZLE</span></div>
+  <div class="panel">
+    <div class="gamebar"><div><strong>Susun angka 1–15</strong><div class="muted">Geser kotak ke ruang kosong sampai urut.</div></div><button class="btn primary" id="newGame">Acak ulang</button></div>
+    <div class="gameinfo">Langkah: <strong id="moves">0</strong> · Waktu: <strong id="time">00:00</strong></div>
+    <div class="puzzle" id="puzzle" aria-label="Papan puzzle angka"></div>
+    <div class="gameinfo" id="gameMessage">Semangat! Kamu pasti bisa menyelesaikannya.</div>
+  </div>
+</section>
+
+<section class="view" id="about">
+  <div class="section-title"><h2>✨ Tentang NOVA-VERSE</h2></div>
+  <div class="panel"><h3>NOVA-VERSE V5 · BY NANZ</h3><p class="muted">NOVA-VERSE adalah halaman web satu file yang menggabungkan beranda, antarmuka NOVA AI, pusat belajar, dan Puzzle Game. Seluruh tampilan dibuat dengan HTML, CSS, dan JavaScript tanpa framework eksternal.</p><p class="muted">Catatan: integrasi AI sungguhan membutuhkan endpoint backend/API yang aktif dan konfigurasi CORS yang sesuai. Fitur belajar dan puzzle dapat berjalan offline setelah file dibuka di browser.</p></div>
+</section>
+</main>
+<footer>© 2026 NOVA-VERSE V5 · BY NANZ</footer>
+</div>
+<script>
+const views=[...document.querySelectorAll('.view')], nav=[...document.querySelectorAll('[data-view]')];
+function showView(id){views.forEach(v=>v.classList.toggle('active',v.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+
+// Materi belajar
+document.querySelectorAll('.lesson button').forEach(b=>b.addEventListener('click',()=>{const item=b.closest('.lesson');item.classList.toggle('open');b.textContent=item.classList.contains('open')?'Tutup materi':'Baca materi';}));
+
+// NOVA AI: demo fallback + optional backend endpoint
+const chatlog=document.getElementById('chatlog'), chatInput=document.getElementById('chatInput');
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;chatlog.appendChild(el);chatlog.scrollTop=chatlog.scrollHeight;return el;}
+function demoReply(msg){const q=msg.toLowerCase();if(q.includes('halo')||q.includes('hai'))return'Halo juga! Ada yang bisa NOVA bantu?';if(q.includes('tata surya'))return'Tata Surya terdiri dari Matahari, delapan planet, satelit alami, asteroid, komet, dan benda langit lainnya.';if(q.includes('html'))return'HTML digunakan untuk membuat struktur halaman web. CSS mengatur tampilannya dan JavaScript membuatnya interaktif.';if(q.includes('siapa kamu'))return'Aku NOVA AI, asisten virtual di dalam NOVA-VERSE V5.';return'Aku menerima pesanmu: "'+msg+'". Ini masih mode demo. Hubungkan endpoint API di pengaturan NOVA AI untuk mendapatkan jawaban dari model AI.';}
+async function sendMessage(){const msg=chatInput.value.trim();if(!msg)return;chatInput.value='';addBubble(msg,'me');const endpoint=localStorage.getItem('nova_endpoint')||'';const token=localStorage.getItem('nova_token')||'';if(!endpoint){addBubble(demoReply(msg),'ai');return;}const pending=addBubble('NOVA sedang berpikir...','ai');try{const headers={'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;const res=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({message:msg})});if(!res.ok)throw new Error('Server merespons HTTP '+res.status);const data=await res.json();const answer=data.reply??data.response??data.choices?.[0]?.message?.content;if(!answer)throw new Error('Format respons tidak dikenali');pending.textContent=String(answer);}catch(err){pending.textContent='Gagal menghubungi API: '+err.message+'. Periksa endpoint, koneksi, dan konfigurasi server.';}}
+document.getElementById('sendChat').addEventListener('click',sendMessage);chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+document.getElementById('saveConfig').addEventListener('click',()=>{localStorage.setItem('nova_endpoint',document.getElementById('apiEndpoint').value.trim());localStorage.setItem('nova_token',document.getElementById('apiKey').value.trim());document.getElementById('configStatus').textContent='Pengaturan tersimpan.';});
+document.getElementById('apiEndpoint').value=localStorage.getItem('nova_endpoint')||'';
+
+// Puzzle 15: shuffle only through legal moves, so puzzle remains solvable
+const puzzleEl=document.getElementById('puzzle'), movesEl=document.getElementById('moves'),timeEl=document.getElementById('time'),messageEl=document.getElementById('gameMessage');
+let board=[],moves=0,seconds=0,started=false,timer=null;
+const solved=()=>board.every((n,i)=>n===(i===15?0:i+1));
+function adjacent(i,j){return Math.abs(Math.floor(i/4)-Math.floor(j/4))+Math.abs(i%4-j%4)===1;}
+function renderBoard(){puzzleEl.innerHTML='';board.forEach((n,i)=>{const b=document.createElement('button');b.className='tile'+(n===0?' empty':'');b.textContent=n||'';b.setAttribute('aria-label',n?`Angka ${n}`:'Ruang kosong');b.disabled=!n&&solved();b.addEventListener('click',()=>moveTile(i));puzzleEl.appendChild(b);});movesEl.textContent=moves;timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
+function startClock(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(started){seconds++;timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}},1000);}
+function moveTile(i){const z=board.indexOf(0);if(!adjacent(i,z)||solved())return;[board[i],board[z]]=[board[z],board[i]];moves++;started=true;renderBoard();if(solved()){messageEl.textContent=`🎉 Hebat! Puzzle selesai dalam ${moves} langkah dan ${timeEl.textContent}.`;started=false;clearInterval(timer);}else messageEl.textContent='Teruskan, susun semua angka sampai berurutan!';}
+function shuffle(){board=Array.from({length:16},(_,i)=>i===15?0:i+1);let last=-1;for(let k=0;k<250;k++){const z=board.indexOf(0),opts=board.map((_,i)=>i).filter(i=>adjacent(i,z)&&i!==last);const pick=opts[Math.floor(Math.random()*opts.length)];[board[z],board[pick]]=[board[pick],board[z]];last=z;}if(solved())shuffle();moves=0;seconds=0;started=false;clearInterval(timer);startClock();messageEl.textContent='Susun angka 1 sampai 15. Semangat!';renderBoard();}
+document.getElementById('newGame').addEventListener('click',shuffle);shuffle();
+</script>
+</body>
+</html>
